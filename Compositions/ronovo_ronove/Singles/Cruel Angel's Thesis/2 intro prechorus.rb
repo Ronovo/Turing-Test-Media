@@ -4,20 +4,28 @@ define :introLH1 do
   v = randomVelocity v, 0.17, 0.18
   listOfNotes = [:c4,:ds4,:g4]
   parseChordVel listOfNotes, 2, 2, 3, v
+  v = randomVelocity v, 0.17, 0.18
   listOfNotes = [:c4,:f4,:gs4]
+  v = randomVelocity v, 0.17, 0.18
   parseChordVel listOfNotes, 2, 2, 3, v
   listOfNotes = [:as3,:d4,:f4]
+  v = randomVelocity v, 0.17, 0.18
   parseChordVel listOfNotes, 2, 2, 3, v
   listOfNotes = [:ds4,:as4]
+  v = randomVelocity v, 0.17, 0.18
   parseChordVel listOfNotes, 2, 2, 3, v
   
-  v = randomVelocity v, 0.16, 0.17
+  v = randomVelocity v, 0.17, 0.18
   listOfNotes = [:c4,:ds4,:g4]
   parseChordVel listOfNotes, 2, 2, 3, v
+  v = randomVelocity v, 0.17, 0.18
   listOfNotes = [:ds4,:f4,:gs4,:c5]
+  v = randomVelocity v, 0.17, 0.18
   parseChordVel listOfNotes, 2, 2, 4, v
   listOfNotes = [:d4,:f4,:g4,:as4,:d5]
+  v = randomVelocity v, 0.17, 0.18
   parseChordVel listOfNotes, 2, 2, 5, v
+  v = randomVelocity v, 0.17, 0.18
   listOfNotes = [:g4,:gs4,:c5,:ds5]
   parseChordVel listOfNotes, 4, 4, 4, v
 end
@@ -25,8 +33,8 @@ end
 define :introRH1 do
   listOfNotes = [:c5,:ds5,:f5,:ds5,:f5,:f5,:f5,:as5,:gs5,:g5,:f5,:g5]
   x = 0
-  v = randomVelocity v, 0.2, 0.22
   12.times do
+    v = randomVelocity v, 0.2, 0.21
     if (x < 2)
       play listOfNotes[x], sustain: 2, release: 2, vel: v
       sleep 1
@@ -43,11 +51,12 @@ define :introRH1 do
       play listOfNotes[x], sustain: 3, release: 3, vel: v
       sleep 1.25
     end
-    x =+ 1
+    x = x + 1
   end
   listOfNotes = [:g5,:as5,:c6,:f5,:ds5,:as5,:as5,:g5,:as5,:as5,:c6]
   x = 0
   11.times do
+    v = randomVelocity v, 0.2, 0.21
     if (x < 2) or (x == 9)
       play listOfNotes[x], sustain: 2, release: 2, vel: v
       sleep 1
@@ -61,7 +70,7 @@ define :introRH1 do
       play listOfNotes[x], sustain: 16, release: 16, vel: v
       sleep 4
     end
-    x =+ 1
+    x = x + 1
   end
 end
 
@@ -78,8 +87,8 @@ define :prechorusLH1 do
   listOfNotes = [:c3,:c3,:c3,:ds3,:f3,:f3,:f3,:f3,:c3,:as2,:as2,:as2,:d3,:ds3,:ds3,:ds3,:ds3,:d3]
   x = 0
   l = listOfNotes.length
-  v = randomVelocity v, 0.2, 0.21
   l.times do
+    v = randomVelocity v, 0.2, 0.21
     if (x == 4)
       play listOfNotes[x], sustain: 0.5, release: 0.5, vel: v
       sleep 0.25
@@ -101,8 +110,8 @@ define :prechorusLH2 do
   listOfNotes = [:c3,:c3,:c3,:ds3,:f3,:f3,:f3,:f3,:c3,:as2,:as2,:as2,:b2,:c3,:c3,:c3]
   x = 0
   l = listOfNotes.length
-  v = randomVelocity v, 0.2, 0.21
   l.times do
+    v = randomVelocity v, 0.2, 0.21
     if (x == 4) or (x==7) or (x == 13) or (x == 15)
       play listOfNotes[x], sustain: 0.5, release: 0.5, vel: v
       sleep 0.25
@@ -121,8 +130,8 @@ define :prechorusRH1 do
   listOfNotes = [:c5,:ds5,:f5,:ds5,:f5,:f5,:f5,:as5,:gs5,:g5,:f5,:g5]
   x = 0
   l = listOfNotes.length
-  v = randomVelocity v, 0.18, 0.19
   l.times do
+    v = randomVelocity v, 0.18, 0.19
     if (x < 2) #1
       play listOfNotes[x], sustain: 4, release: 4, vel: 0.21
       sleep 1
@@ -160,8 +169,8 @@ define :prechorusRH2 do
   listOfNotes = [:g5,:as5,:f5,:f5,:ds5,:d5,:d5,:d5,:d5,:g5,:g5]
   x = 0
   l = listOfNotes.length
-  v = randomVelocity v, 0.18, 0.19
   l.times do
+    v = randomVelocity v, 0.18, 0.19
     if (x == 0)
       play listOfNotes[x], sustain: 2, release: 2, vel: v
       play :d5, sustain: 2, release: 2, vel: v

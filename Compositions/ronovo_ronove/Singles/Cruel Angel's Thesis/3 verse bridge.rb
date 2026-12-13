@@ -1,21 +1,28 @@
 #Verse 1 Methods
 ################################################################
 define :verse1LH1 do |flag|
-  v = randomVelocity v, 0.17, 0.19
+  v = randomVelocity v, 0.17, 0.18
   listOfNotes = [:as3,:g3,:ds3]
   parseChordVel listOfNotes, 8, 4, 3, v
+  v = randomVelocity v, 0.17, 0.18
   listOfNotes = [:as3,:f3,:d3,:as2]
   parseChordVel listOfNotes, 8, 4, 4, v
+  v = randomVelocity v, 0.17, 0.18
   listOfNotes = [:g3,:ds3,:c3]
   parseChordVel listOfNotes, 4, 2, 3, v
+  v = randomVelocity v, 0.17, 0.18
   listOfNotes = [:g3,:f3,:d3,:as2]
   parseChordVel listOfNotes, 4, 2, 4, v
+  v = randomVelocity v, 0.17, 0.18
   listOfNotes = [:g3,:ds3,:c3,:gs2]
   parseChordVel listOfNotes, 8, 4, 4, v
+  v = randomVelocity v, 0.17, 0.18
   listOfNotes = [:f3,:ds3,:as2]
   parseChordVel listOfNotes, 4, 2, 3, v
+  v = randomVelocity v, 0.17, 0.18
   listOfNotes = [:f3,:d3,:as2]
   parseChordVel listOfNotes, 4, 2, 3, v
+  v = randomVelocity v, 0.17, 0.18
   listOfNotes = [:as3,:ds3]
   parseChordVel listOfNotes, 4, 2, 2, v
   listOfNotes = [:as3,:c3]
@@ -42,8 +49,8 @@ define :verseHelper1 do
   x = 0
   l = listOfNotes.length
   sleep 1
-  v = randomVelocity v, 0.18, 0.19
   l.times do
+    v = randomVelocity v, 0.18, 0.19
     if (x == 0) or (x == 6) or (x == 8) or (x == 11) or (x == 14) or (x == 17)
       play listOfNotes[x], sustain: 1, release: 1, vel: v
       sleep 0.5
@@ -69,8 +76,9 @@ define :verse1RH1 do
   listOfNotes = [:c5,:c5,:d5,:ds5,:ds5,:d5,:d5,:ds5,:f5,:gs5,:g5,:f5,:ds5,:g5,:g5,:f5,:e5,:c5]
   x = 0
   l = listOfNotes.length
-  v = randomVelocity v, 0.18, 0.19
+  #sleep before everything starts to offset
   l.times do
+    v = randomVelocity v, 0.18, 0.19
     if (x == 0) or (x == 6) or (x == 12)
       play listOfNotes[x], sustain: 4, release: 4, vel: v
       sleep 1.5
@@ -195,8 +203,9 @@ define :bridgeRH1Extra do
   listOfNotes = [:ds5,:ds5,:d5,:ds5,:ds5,:d5,:f5,:f5,:ds5,:d5,:c5,:d5,:ds5,:ds5,:d5,:f5,:d5,:c5]
   x = 0
   l = listOfNotes.length
-  v = randomVelocity v, 0.18, 0.19
+  #sleep before everything starts to offset
   l.times do
+    v = randomVelocity v, 0.18, 0.19
     if (x == 2) or (x == 5) or (x == 8) or (x == 11) or (x == 14)
       play listOfNotes[x], sustain: 1, release: 1, vel: v
       sleep 0.5
