@@ -1,9 +1,6 @@
 #Promise (Reprise) V1
 #From Silent Hill 2
-#I might sit down and replay this game again this week.
-#Gets under my skin everytime
 
-#I will add some florishes to this later
 define :randomVelocity do |v, a, b|
   v = rrand(a,b)
 end

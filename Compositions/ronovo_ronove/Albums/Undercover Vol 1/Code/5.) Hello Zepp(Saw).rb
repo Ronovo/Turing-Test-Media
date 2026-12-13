@@ -1,13 +1,7 @@
 #The Saw Theme V1.0 (Before Refactoring)
-#I did this over the course of the last 4 hours.
-#Enjoy <3
 
 #It's kinda long. lol. Close to 800 lines.
 #Oh WEll.
-
-#Thank you for watching!
-#I Hope the rest of your night goes wonderful!
-#Don't let Jigsaw get you! >:)
 
 #I wanna play a game
 

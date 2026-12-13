@@ -1,3 +1,5 @@
+# Taken from the anime "Clannad : After Story"
+
 define :randomVelocity do |v, a, b|
   v = rrand(a,b)
 end

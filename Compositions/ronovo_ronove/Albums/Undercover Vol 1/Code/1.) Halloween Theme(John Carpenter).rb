@@ -1,3 +1,5 @@
+# Final Version of the "Halloween Theme" that I have been working on over the past year.
+
 use_bpm 132
 
 #Arpeggios and Note Methods

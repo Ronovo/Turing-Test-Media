@@ -163,14 +163,3 @@ define :solo do
   end
   soloLH2
 end
-
-##| with_synth :piano do
-##|   with_fx :reverb, room: 0.95 do
-##|     with_fx :lpf, cutoff: 100 do
-##|       with_bpm 123 do
-##|         solo
-##|       end
-##|     end
-##|   end
-##| end
-

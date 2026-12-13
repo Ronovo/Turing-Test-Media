@@ -1,5 +1,4 @@
-#sa = "C:/Users/Pc/Desktop/untitled.wav"
-#Sample from the anime I use to close out the song. Not necessary unless you are doing the album playthrough.
+#Sample from the anime I use to close out the Set. Not necessary unless you are doing the album playthrough.
 
 define :parseChord do |notes, n, s, t|
   x = 0

@@ -2,7 +2,6 @@
 #Music from a Cold Land.
 #I love this song and anime so much.
 #I also decided to do an easy one after that crazy Saw one.
-#Enjoy <3
 
 #Only 200 something lines. Not bad at all.  I could cut down
 #By using a variable for bpm instead of loops, but :shrug:
