@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turing Test Media - a label site for live coded music</title>
+<meta name="description" content="A static site for live coded music: every composition is a Sonic Pi file, shown with its code and a link that runs it in the browser.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Turing Test Media - a label site for live coded music">
+<meta property="og:description" content="A static site for live coded music: every composition is a Sonic Pi file, shown with its code and a link that runs it in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ronovo.github.io/projects/turing-test-media/">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<script src="/static/theme.js"></script>
+<link rel="stylesheet" href="/static/project-page.css">
+<style>
+  :root { --accent: #3fb8ae; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav">
+    <a class="back" href="/">&larr; All projects</a>
+    <a class="brand" href="#top">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M7 13v6M12 9v14M17 12v8M22 6v20M27 14v4" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>Turing Test Media</span>
+    </a>
+    <a class="link" href="#features">Features</a>
+    <a class="link" href="#music">Adding music</a>
+    <a class="link" href="#run">Run it</a>
+    <a class="link gh" href="https://github.com/Ronovo/Turing-Test-Media" rel="noopener">Source</a>
+    <div class="theme-picker">
+      <select data-theme-picker aria-label="Theme">
+        <optgroup label="Standard">
+          <option value="cyberpunk">Cyberpunk</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </optgroup>
+        <optgroup label="Experimental">
+          <option value="terminal">Terminal</option>
+          <option value="grimoire">Grimoire</option>
+          <option value="blueprint">Blueprint</option>
+          <option value="retro">Retro OS</option>
+        </optgroup>
+      </select>
+    </div>
+  </nav>
+</header>
+
+<a id="top"></a>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Music</p>
+    <h1>A label site for music written as code</h1>
+    <p class="tag">
+      Every composition is a Sonic Pi file in the repository. The build turns each one into a page with its code
+      and a link that plays it in the browser.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#run">How to run it</a>
+      <a class="btn btn-ghost" href="https://github.com/Ronovo/Turing-Test-Media" rel="noopener">Source on GitHub</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Stack</dt><dd>Node.js 24, no dependencies</dd></div>
+      <div><dt>Music in</dt><dd>Sonic Pi</dd></div>
+      <div><dt>Runs on</dt><dd>Docker Compose, served by Node</dd></div>
+      <div><dt>License</dt><dd>MIT</dd></div>
+    </dl>
+  </div>
+</div>
+
+<main>
+
+<section id="features">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="lede">
+      One build script reads a folder of compositions and writes a static site.
+    </p>
+    <ul class="features">
+      <li><b>Code on the page</b><p>Each song page shows its full source with line numbers and syntax colours, and a button that copies it.</p></li>
+      <li><b>Run it in Sonic Pi</b><p>Each page links to the Sonic Pi web editor with the code already loaded, using the same link format as the editor's own Share button.</p></li>
+      <li><b>Albums and singles</b><p>Albums list their tracks in order with previous and next links. A single written as several buffers is combined into one program that plays with one Run.</p></li>
+      <li><b>Artists</b><p>Each artist gets a page with their albums, singles and an optional introduction.</p></li>
+      <li><b>Covers and waveforms</b><p>A work shows its cover image, or a waveform drawn from the shape of its code when it has none.</p></li>
+      <li><b>Random piece</b><p>One link in the header opens a composition picked at random.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="music" class="alt">
+  <div class="wrap">
+    <h2>Adding music</h2>
+    <p class="lede">
+      Nothing is registered anywhere. Titles, order and addresses come from file and folder names.
+    </p>
+    <dl class="kv">
+      <dt>Artist</dt><dd>A folder in <code>Compositions/</code>. <code>ronovo_ronove</code> shows as Ronovo Ronove. An <code>about.html</code> inside it becomes the top of the artist's page.</dd>
+      <dt>Album</dt><dd><code>Albums/&lt;Album&gt;/Code/1.) Title.rb</code>. The number at the start of each file name sets the track order.</dd>
+      <dt>Single</dt><dd><code>Singles/&lt;Song&gt;/</code> with one <code>.rb</code> file, or several numbered buffers that are combined with buffer <code>0</code> last.</dd>
+      <dt>Blurb</dt><dd>A <code>readme.md</code> beside an album or single gives its description and Bandcamp link.</dd>
+      <dt>Cover</dt><dd>An image file beside an album or single, or the image in its <code>readme.md</code>.</dd>
+      <dt>Notes</dt><dd>The comment block at the top of a file is shown on its page.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="run">
+  <div class="wrap">
+    <h2>Run it</h2>
+    <p class="lede">Requires Docker, or Node.js 24 to build the pages without it.</p>
+    <div class="panel-box">
+      <pre><code>docker compose up -d --build</code></pre>
+      <p class="note">Then open <code>http://127.0.0.1:4490/</code>. The image build runs the site build, so run the same
+        command again after changing anything.</p>
+    </div>
+    <details class="more">
+      <summary>Without Docker</summary>
+      <div class="more-body">
+        <pre><code>node tools/build.mjs</code></pre>
+        <p>Writes the site to <code>dist/</code>.</p>
+      </div>
+    </details>
+    <details class="more">
+      <summary>Share links</summary>
+      <div class="more-body">
+        <pre><code>node tools/build.mjs --check</code></pre>
+        <p>The links are built with the Sonic Pi editor's vocabulary table, kept in
+          <code>tools/share-table.json</code>. This command compares it with the live editor's table.</p>
+      </div>
+    </details>
+    <details class="more">
+      <summary>Tests and project layout</summary>
+      <div class="more-body">
+        <pre><code>node --test</code></pre>
+        <p>Checks that share links decode back to the code they were made from, and how titles, addresses, notes,
+          readmes and multi-buffer singles are read.</p>
+        <pre><code>Compositions/  One folder per artist, with Albums/ and Singles/
+site/          Hand-written pages, stylesheet, script and favicon
+tools/         The build script, its tests and the share link table</code></pre>
+      </div>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="/">All projects</a>
+      <a href="https://github.com/Ronovo/Turing-Test-Media">Source</a>
+      <a href="https://github.com/Ronovo/Turing-Test-Media#readme">README</a>
+      <a href="https://github.com/Ronovo/Turing-Test-Media/blob/main/LICENSE">License (MIT)</a>
+    </div>
+    <p>Built with Node and Sonic Pi.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+name: turing-test-media
+
+services:
+  turing-test-media:
+    build: .
+    image: turing-test-media:latest
+    container_name: turing-test-media
+    ports:
+      - "127.0.0.1:4490:80"
+    restart: unless-stopped
